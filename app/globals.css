@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background-color: #fffaf1;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #fffaf1;
+    color: #3d2518;
+    font-family: "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(151, 98, 43, 0.2);
+  }
+}
+
+@layer utilities {
+  .animate-breathe-gentle {
+    animation: breathe-gentle 6.8s ease-in-out infinite;
+  }
+
+  .animate-hearing-dot {
+    animation: hearing-dot 1.8s ease-in-out infinite;
+  }
+
+  .animate-surface-rise {
+    animation: surface-rise 720ms ease-out both;
+  }
+
+  .animate-court-rattle {
+    animation: court-rattle 680ms ease-in-out both;
+  }
+
+  @keyframes breathe-gentle {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+
+    50% {
+      transform: translateY(-0.45rem) scale(1.01);
+    }
+  }
+
+  @keyframes hearing-dot {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.94);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes surface-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.9rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes court-rattle {
+    0%,
+    100% {
+      transform: translateX(0) translateY(0);
+    }
+
+    18% {
+      transform: translateX(-0.18rem) translateY(0.08rem);
+    }
+
+    34% {
+      transform: translateX(0.22rem) translateY(-0.04rem);
+    }
+
+    52% {
+      transform: translateX(-0.12rem) translateY(0.12rem);
+    }
+
+    70% {
+      transform: translateX(0.14rem) translateY(-0.08rem);
+    }
+  }
+}
